@@ -26,7 +26,7 @@ def doc_ids(text):
 def main():
     book, first, last = (int(x) for x in sys.argv[1:4])
     known = doc_ids(open(os.path.join(ROOT, 'data/sources.json'), encoding='utf-8').read())
-    slug = {48: 'galatians'}.get(book, str(book))
+    slug = {48: 'galatians', 26: 'ezekiel'}.get(book, str(book))
     report, total = [], 0
     for ch in range(first, last + 1):
         page = os.path.join(ROOT, f'books/{slug}/{ch}.html')

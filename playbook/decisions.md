@@ -54,3 +54,11 @@ Collected from the owner's feedback while building Galatians. If something here 
 
 ## Data that must not live only in the browser
 - Owner declined personal notes/highlights and study plans because browser storage can be cleared. "Continue reading" and read-progress dots are fine (convenience only).
+
+## Lessons from Ezekiel 1–5 (Hebrew Scriptures)
+- No nwtsty study notes for Hebrew-Scripture books: main sources are the book's study book (here rr "தூய வணக்கம்"), gwt 2026, si, it, and the Research Guide per verse. Check the w25.08 QFR-type adjustments against older study-book paragraphs and say openly what changed.
+- Use the **Tamil** publication wording, not a back-translation of the English (e.g. gwt Tamil "கிட்டத்தட்ட 60 தடவை", English "more than 60 times").
+- Story format for prophets: "<prophet> பார்த்தது/கேட்டது" + "அர்த்தம்" + "இன்று நமக்கு". Own links in the argument chain are marked "ஒப்பிட்டுப் பார்க்க".
+- Chapter writers put sources/people in `data/_pending/<n>-*.json`; the lead merges, keeping the first definition of a shared key (URLs must match). Shared ID cards (e.g. jerusalem) must be written generally, not for one book.
+- A bare reference like "8:1" belongs to the page's own book (`<body data-book>`); write the book abbreviation after any other-book reference ("2ரா 25:8-10 · எசே 33:21"), or the linker carries the previous book over.
+- Data JSON is fetched with `?v=<build>` so phones never show a new chapter with old (empty) verse data.

@@ -57,7 +57,7 @@ def main():
     people = json.load(open(os.path.join(ROOT, 'data/people.json'), encoding='utf-8'))
     for k, p in people.items():
         x = ' '.join(f'{a}: {b}' for a, b in p.get('facts', [])) + ' ' + p.get('note', '') + ' ' + p.get('refs', '')
-        out.append({'k': 'person', 'c': 0, 't': p['name'], 'x': x, 'u': f'books/galatians/index.html#person~{k}'})
+        out.append({'k': 'person', 'c': 0, 't': p['name'], 'x': x, 'u': f'index.html#person~{k}'})
     json.dump(out, open(os.path.join(ROOT, 'data/search.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('entries:', len(out), 'size KB:', os.path.getsize(os.path.join(ROOT, 'data/search.json')) // 1024)
 

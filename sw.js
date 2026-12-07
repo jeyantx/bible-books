@@ -8,7 +8,8 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(req).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy));
+      const u = new URL(req.url); u.search = '';  // one cached copy per file, not one per ?v= build
+      if (res.ok) caches.open(CACHE).then(c => c.put(u.href, copy));
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true }))
   );
